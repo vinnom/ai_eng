@@ -4,6 +4,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from langchain_rag.chroma_prompt import chroma_prompt, chroma_prompt_filter
 from langchain_rag.faiss_prompt import faiss_prompt
 from langchain_rag.traditional_prompt import traditional_prompt
 
@@ -16,13 +17,16 @@ def main():
     if not os.getenv("GOOGLE_API_KEY"):
         os.environ["GOOGLE_API_KEY"] = getpass.getpass("insira a chave da Google API: ")
 
-    which_to_run = "faiss"
-
+    which_to_run = "chroma"
 
     if which_to_run == "traditional":
         traditional_prompt()
     elif which_to_run == "faiss":
         faiss_prompt()
+    elif which_to_run == "chroma":
+        chroma_prompt()
+    elif which_to_run == "chroma_filter":
+        chroma_prompt_filter()
 
 
 if __name__ == "__main__":
