@@ -2,8 +2,8 @@ from langchain_core.documents import Document
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 
-def get_object():
-    OBJ = {
+def get_data():
+    data = {
         "ai_embeddings": GoogleGenerativeAIEmbeddings(
             model="models/gemini-embedding-001"
         ),
@@ -48,6 +48,6 @@ def get_object():
         "dimension": 3072,
     }
 
-    OBJ["ai_embeddings"].embed_query("política de home office da empresa")
+    data["ai_embeddings"].embed_query("política de home office da empresa")
 
-    return OBJ
+    return data
