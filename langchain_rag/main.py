@@ -5,6 +5,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from langchain_rag.benchmark import run_benchmark
 from langchain_rag.prompts.traditional import traditional_prompt
 from langchain_rag.prompts.vector_store_prompts import (
     run_chroma_prompt,
@@ -33,6 +34,7 @@ def main():
             "chroma_filter",
             "pinecone",
             "pinecone_filter",
+            "benchmark",
         ],
         help="The prompt to run.",
     )
@@ -50,6 +52,8 @@ def main():
         run_pinecone_prompt()
     elif args.prompt == "pinecone_filter":
         run_pinecone_filter_prompt()
+    elif args.prompt == "benchmark":
+        run_benchmark()
 
 
 if __name__ == "__main__":

@@ -1,3 +1,5 @@
 .env
 GEMINI.md
 SUGGESTION.md
+
+.cache/
